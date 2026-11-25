@@ -13,3 +13,5 @@ obj-$(CONFIG_SMCDSD_PANEL_A12)	+= ili9882n_a12.o nt36525b_a12.o nt36525b_dtc_a12
 obj-$(CONFIG_SMCDSD_PANEL_A12U)	+= ili9882n_a12.o nt36525b_a12.o nt36525b_dtc_a12.o nt36525b_boe_a12.o nt36675_a12.o
 
 obj-$(CONFIG_SMCDSD_PANEL_A13VE)	+= a13ve_nt36672c_csot.o a13ve_hx83112f_boe.o
+
+obj-$(CONFIG_SMCDSD_PANEL_A32)	+= s6e3fc3_a32.o

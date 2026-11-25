@@ -36,5 +36,9 @@ config SMCDSD_PANEL_A13VE
 	bool "Support SMCDSD_PANEL_A13VE driver"
 	default n
 
+config SMCDSD_PANEL_A32
+	bool "Support SMCDSD_PANEL_A32 driver"
+	default n
+
 endif # MTK_FB && !DRM_MEDIATEK && SMCDSD_PANEL
 
