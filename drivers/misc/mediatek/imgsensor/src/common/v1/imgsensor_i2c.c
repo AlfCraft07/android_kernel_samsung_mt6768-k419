@@ -94,14 +94,14 @@ static int
 imgsensor_i2c_probe_1(struct i2c_client *client, const struct i2c_device_id *id)
 {
 	gi2c.inst[IMGSENSOR_I2C_DEV_1].pi2c_client = client;
-	return imgsensor_i2c_pinctrl(client, &gi2c.inst[IMGSENSOR_I2C_DEV_0]);
+	return imgsensor_i2c_pinctrl(client, &gi2c.inst[IMGSENSOR_I2C_DEV_1]);
 }
 
 static int
 imgsensor_i2c_probe_2(struct i2c_client *client, const struct i2c_device_id *id)
 {
 	gi2c.inst[IMGSENSOR_I2C_DEV_2].pi2c_client = client;
-	return imgsensor_i2c_pinctrl(client, &gi2c.inst[IMGSENSOR_I2C_DEV_0]);
+	return imgsensor_i2c_pinctrl(client, &gi2c.inst[IMGSENSOR_I2C_DEV_2]);
 }
 
 #ifdef IMGSENSOR_I2C_DRV_NAME_3
@@ -109,7 +109,7 @@ static int imgsensor_i2c_probe_3(struct i2c_client *client,
 				const struct i2c_device_id *id)
 {
 	gi2c.inst[IMGSENSOR_I2C_DEV_3].pi2c_client = client;
-	return imgsensor_i2c_pinctrl(client, &gi2c.inst[IMGSENSOR_I2C_DEV_0]);
+	return imgsensor_i2c_pinctrl(client, &gi2c.inst[IMGSENSOR_I2C_DEV_3]);
 }
 #endif
 
@@ -118,7 +118,7 @@ static int imgsensor_i2c_probe_4(struct i2c_client *client,
 				const struct i2c_device_id *id)
 {
 	gi2c.inst[IMGSENSOR_I2C_DEV_4].pi2c_client = client;
-	return imgsensor_i2c_pinctrl(client, &gi2c.inst[IMGSENSOR_I2C_DEV_0]);
+	return imgsensor_i2c_pinctrl(client, &gi2c.inst[IMGSENSOR_I2C_DEV_4]);
 }
 #endif
 
