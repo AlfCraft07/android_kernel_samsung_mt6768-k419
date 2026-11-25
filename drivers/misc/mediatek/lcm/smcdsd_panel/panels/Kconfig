@@ -40,5 +40,17 @@ config SMCDSD_PANEL_A32
 	bool "Support SMCDSD_PANEL_A32 driver"
 	default n
 
+config SMCDSD_PANEL_A22
+	bool "Support SMCDSD_PANEL_A22 driver"
+	default n
+
+config SMCDSD_PANEL_M22
+	bool "Support SMCDSD_PANEL_M22 driver"
+	default n
+
+config SMCDSD_PANEL_M32
+	bool "Support SMCDSD_PANEL_M32 driver"
+	default n
+
 endif # MTK_FB && !DRM_MEDIATEK && SMCDSD_PANEL
 
