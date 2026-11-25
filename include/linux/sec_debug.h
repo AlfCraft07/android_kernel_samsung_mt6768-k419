@@ -202,6 +202,15 @@ struct last_reboot_reason {
 	unsigned long last_sync_func;
 	uint32_t gz_irq;
 
+	/*
+	 * The A32 bootloader was built against the 4.14 layout of this
+	 * structure and reads power_reset_reason at the 4.14 offset.
+	 * The 4.19 debug fields above are 32 bytes shorter than 4.14's
+	 * layout, so pad here to keep the bootloader-visible fields at
+	 * the same offsets.
+	 */
+	uint32_t bootloader_reserved[8];
+
 	/* + SEC Feature + */
 	uint32_t is_upload;
 	uint32_t upload_reason;

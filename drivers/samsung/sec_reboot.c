@@ -16,6 +16,8 @@
 #include <linux/of.h>
 #include <linux/of_gpio.h>
 #include <linux/input.h>
+#include <linux/stddef.h>
+#include <linux/build_bug.h>
 #include <asm/cacheflush.h>
 #include <asm/system_misc.h>
 #include <linux/power_supply.h>
@@ -173,6 +175,11 @@ static void sec_reboot(enum reboot_mode reboot_mode, const char *cmd)
 
 static int __init sec_reboot_init(void)
 {
+	/* A32 bootloader reads these fields at the 4.14 layout offsets. */
+	BUILD_BUG_ON(offsetof(struct last_reboot_reason, is_power_reset) != 1012);
+	BUILD_BUG_ON(offsetof(struct last_reboot_reason, power_reset_reason) != 1016);
+	BUILD_BUG_ON(offsetof(struct last_reboot_reason, panic_str) != 1024);
+
 	mach_restart = arm_pm_restart;
 	mach_power_off = pm_power_off;
 

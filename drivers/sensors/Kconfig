@@ -1,0 +1,42 @@
+#
+# Samsung grip sensors configuration
+#
+
+menuconfig SENSORS
+	bool "Sensor devices"
+	help
+	  Say Y here to enable Samsung sensor drivers.
+
+if SENSORS
+
+config SENSORS_BSP_ISG5320A
+	depends on I2C
+	tristate "ISG5320A grip"
+	default n
+	help
+	  Enable the IMAGIS ISG5320A grip sensor driver.
+
+config SENSORS_BSP_ISG5320A_SUB
+	depends on I2C
+	tristate "ISG5320A grip sub"
+	default n
+	help
+	  Enable the IMAGIS ISG5320A sub grip sensor driver.
+
+config SENSORS_ISG5320A_A32_LTE
+	depends on I2C
+	tristate "ISG5320A A32 LTE register model feature"
+	default n
+	help
+	  Use the register model named SENSOR_ISG5320A_A32_LTE in
+	  isg5320a_reg.h for the Galaxy A32 LTE grip sensor.
+
+config SENSORS_ISG5320A_A32_KOR_LTE
+	depends on I2C
+	tristate "ISG5320A A32 KOR LTE register model feature"
+	default n
+	help
+	  Use the register model named SENSOR_ISG5320A_A32_KOR_LTE in
+	  isg5320a_reg.h for the Galaxy A32 LTE Korean grip sensor.
+
+endif
