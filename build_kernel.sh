@@ -13,14 +13,13 @@ export READELF=$TC/bin/llvm-readelf
 export CC=$TC/bin/clang
 export CLANG_TRIPLE=aarch64-linux-gnu-
 export ARCH=arm64
-#export ANDROID_MAJOR_VERSION=r
 
 export KCFLAGS=-w
 export CONFIG_SECTION_MISMATCH_WARN_ONLY=y
 
-make -C $(pwd) O=$(pwd)/out KCFLAGS=-w CONFIG_SECTION_MISMATCH_WARN_ONLY=y LLVM=1 clean && make -C $(pwd) O=$(pwd)/out KCFLAGS=-w CONFIG_SECTION_MISMATCH_WARN_ONLY=y LLVM=1 mrproper
+make -C $(pwd) O=$(pwd)/out LLVM=1 clean && make -C $(pwd) O=$(pwd)/out LLVM=1 mrproper
 clear
 
-make -s -C $(pwd) O=$(pwd)/out KCFLAGS=-w CONFIG_SECTION_MISMATCH_WARN_ONLY=y LLVM=1 a13ve_defconfig
-make -s -C $(pwd) O=$(pwd)/out KCFLAGS=-w CONFIG_SECTION_MISMATCH_WARN_ONLY=y LLVM=1 -j$(nproc)
+make -s -C $(pwd) O=$(pwd)/out LLVM=1 a32_defconfig
+make -s -C $(pwd) O=$(pwd)/out LLVM=1 -j$(nproc)
 
