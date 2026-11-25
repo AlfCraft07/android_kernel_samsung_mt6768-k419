@@ -45,3 +45,5 @@ config SEC_INPUT_CMD_TEST
 	help
 	  TODO: Describe config fully.
 
+source "drivers/input/sec_input/stm/Kconfig"
+
