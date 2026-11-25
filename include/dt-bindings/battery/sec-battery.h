@@ -223,6 +223,8 @@
 #define SEC_BATTERY_RECHARGE_CONDITION_LIMITER          8
 
 #define SIOP_DEFAULT	0xFFFF
+/* Legacy scenario used by the Galaxy A22/F22/M22 device trees */
+#define SIOP_SCENARIO_VT_CALL	20
 #define SIOP_SKIP		0xFFFE
 
 /* inbat ocv type */

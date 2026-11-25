@@ -175,10 +175,12 @@ static void sec_reboot(enum reboot_mode reboot_mode, const char *cmd)
 
 static int __init sec_reboot_init(void)
 {
-	/* A32 bootloader reads these fields at the 4.14 layout offsets. */
+#if !defined(CONFIG_DEVICE_A13VE)
+	/* A32/A22/F22/M22/M32 bootloaders read the 4.14 layout offsets. */
 	BUILD_BUG_ON(offsetof(struct last_reboot_reason, is_power_reset) != 1012);
 	BUILD_BUG_ON(offsetof(struct last_reboot_reason, power_reset_reason) != 1016);
 	BUILD_BUG_ON(offsetof(struct last_reboot_reason, panic_str) != 1024);
+#endif
 
 	mach_restart = arm_pm_restart;
 	mach_power_off = pm_power_off;
