@@ -45,6 +45,9 @@
 Module.symvers
 modules.builtin
 out/
+a32-resources/
+scripts/mk_a32_dtbo.py
+scripts/repack_a32_boot.py
 
 #
 # Top-level generic files

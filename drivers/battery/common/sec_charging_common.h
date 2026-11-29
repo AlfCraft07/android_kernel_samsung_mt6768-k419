@@ -41,6 +41,26 @@
 #define SEC_BATTERY_CABLE_HV_WIRELESS_ETX	100
 #define SEC_BATTERY_CABLE_SILENT_TYPE		99
 
+/* 4.19 wakeup-source helper used by chargers ported from the 4.14 tree. */
+static inline void battery_wakeup_source_init(struct device *dev,
+		struct wakeup_source **ws, const char *name)
+{
+	*ws = wakeup_source_register(dev, name);
+}
+
+/* Charging source selected for LRP / direct charging. */
+enum sec_charging_source {
+	SEC_CHARGING_SOURCE_SWITCHING = 0,
+	SEC_CHARGING_SOURCE_DIRECT,
+};
+
+/*
+ * Result of the charger monitor work that asks the battery to re-vote its
+ * input current because VBAT dropped below the direct-charging threshold.
+ * Only needs to be distinct from the default (0) property value.
+ */
+#define LOW_VBAT_SET				1
+
 #define WC_AUTH_MSG		"@WC_AUTH "
 #define WC_TX_MSG		"@Tx_Mode "
 
@@ -104,6 +124,12 @@ enum power_supply_ext_health {
 	POWER_SUPPLY_EXT_HEALTH_DC_ERR,
 	POWER_SUPPLY_EXT_HEALTH_MAX,
 };
+
+/*
+ * The pca9468 / sec-direct-charger drivers ported from the 4.14 Galaxy A22
+ * family tree use the older name for the direct-charging error health.
+ */
+#define POWER_SUPPLY_HEALTH_DC_ERR	POWER_SUPPLY_EXT_HEALTH_DC_ERR
 
 enum sec_battery_current_type {
 	/* uA */

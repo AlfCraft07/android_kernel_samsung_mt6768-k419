@@ -43,6 +43,7 @@
 #define SEC_BATTERY_CABLE_PDIC_APDO              38
 #define SEC_BATTERY_CABLE_POGO                   39
 #define SEC_BATTERY_CABLE_POGO_9V		 40
+#define SEC_BATTERY_CABLE_9V_POGO			 SEC_BATTERY_CABLE_POGO_9V
 #define SEC_BATTERY_CABLE_FPDO_DC		 41
 #define SEC_BATTERY_CABLE_WIRELESS_EPP		 42
 #define SEC_BATTERY_CABLE_LO_TA			43
@@ -222,6 +223,8 @@
 #define SEC_BATTERY_RECHARGE_CONDITION_LIMITER          8
 
 #define SIOP_DEFAULT	0xFFFF
+/* Legacy scenario used by the Galaxy A22/F22/M22 device trees */
+#define SIOP_SCENARIO_VT_CALL	20
 #define SIOP_SKIP		0xFFFE
 
 /* inbat ocv type */

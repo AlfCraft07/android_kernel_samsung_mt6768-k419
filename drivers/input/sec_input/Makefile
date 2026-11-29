@@ -29,3 +29,7 @@ GCOV_PROFILE_sec_common_fn.o := $(CONFIG_SEC_KUNIT)
 
 subdir-ccflags-$(CONFIG_SEC_KUNIT) += \
 	-Wno-format-zero-length
+
+obj-$(CONFIG_TOUCHSCREEN_MELFAS)		+= melfas/
+obj-$(CONFIG_TOUCHSCREEN_STM)		+= stm/
+obj-$(CONFIG_TOUCHSCREEN_STM_SPI)	+= stm/

@@ -1,0 +1,33 @@
+menu "Samsung MT6768 device selection"
+
+config DEVICE_A13VE
+	bool "Galaxy A13 5G (a13ve)"
+	help
+	  Build the kernel for the Samsung Galaxy A13 5G (a13ve).
+
+config DEVICE_A32
+	bool "Galaxy A32 (a32)"
+	help
+	  Build the kernel for the Samsung Galaxy A32 LTE (a32).
+
+config DEVICE_A22
+	bool "Galaxy A22 (a22)"
+	help
+	  Build the kernel for the Samsung Galaxy A22 (a22).
+
+config DEVICE_F22
+	bool "Galaxy F22 (f22)"
+	help
+	  Build the kernel for the Samsung Galaxy F22 (f22).
+
+config DEVICE_M22
+	bool "Galaxy M22 (m22)"
+	help
+	  Build the kernel for the Samsung Galaxy M22 (m22).
+
+config DEVICE_M32
+	bool "Galaxy M32 (m32)"
+	help
+	  Build the kernel for the Samsung Galaxy M32 (m32).
+
+endmenu
