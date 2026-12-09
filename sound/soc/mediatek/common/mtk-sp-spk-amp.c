@@ -55,6 +55,14 @@
 #include "../../codecs/tfa98xx/inc/tfa98xx_ext.h"
 #endif
 
+#ifdef CONFIG_SND_SOC_SMA1303
+#include "../../codecs/sma1303.h"
+#endif
+
+#ifdef CONFIG_SND_SOC_SMA1305
+#include "../../codecs/sma1305.h"
+#endif
+
 #define MTK_SPK_NAME "Speaker Codec"
 #define MTK_SPK_REF_NAME "Speaker Codec Ref"
 static unsigned int mtk_spk_type;
@@ -130,6 +138,22 @@ static struct mtk_spk_i2c_ctrl mtk_spk_list[MTK_SPK_TYPE_NUM] = {
 	},
 #endif /* CONFIG_SND_SOC_RT5512 */
 
+#ifdef CONFIG_SND_SOC_SMA1303
+	[MTK_SPK_SILICON_SM1303] = {
+		.i2c_probe = sma1303_i2c_probe,
+		.i2c_remove = sma1303_i2c_remove,
+		.codec_dai_name = "sma1303-amplifier",
+		.codec_name = "sma1303.18-001e",
+	},
+#endif
+#ifdef CONFIG_SND_SOC_SMA1305
+	[MTK_SPK_SILICON_SM1305] = {
+		.i2c_probe = sma1305_i2c_probe,
+		.i2c_remove = sma1305_i2c_remove,
+		.codec_dai_name = "sma1305-amplifier",
+		.codec_name = "sma1305.18-001e",
+	},
+#endif
 #ifdef CONFIG_SND_SOC_TFA9874
 	[MTK_SPK_NXP_TFA98XX] = {
 		.i2c_probe = tfa98xx_i2c_probe,
@@ -547,6 +571,12 @@ static const struct i2c_device_id mtk_spk_i2c_id[] = {
 #ifdef CONFIG_SND_SOC_TFA9878
 	{"tfa98xx", 0},
 #endif
+#ifdef CONFIG_SND_SOC_SMA1303
+	{ "sma1303", 0},
+#endif
+#ifdef CONFIG_SND_SOC_SMA1305
+	{ "sma1305", 0},
+#endif
 	{}
 };
 MODULE_DEVICE_TABLE(i2c, mtk_spk_i2c_id);
@@ -569,6 +599,12 @@ static const struct of_device_id mtk_spk_match_table[] = {
 #endif
 #ifdef CONFIG_SND_SOC_TFA9878
 	{.compatible = "tfa,tfa98xx"},
+#endif
+#ifdef CONFIG_SND_SOC_SMA1303
+	{.compatible = "siliconmitus,sma1303",},
+#endif
+#ifdef CONFIG_SND_SOC_SMA1305
+	{.compatible = "siliconmitus,sma1305",},
 #endif
 	{},
 };

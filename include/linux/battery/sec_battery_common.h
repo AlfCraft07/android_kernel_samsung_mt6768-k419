@@ -247,6 +247,18 @@ enum power_supply_ext_property {
 	POWER_SUPPLY_EXT_PROP_MAX,
 };
 
+/*
+ * Aliases for the 4.14 direct-charging property names used by the Samsung
+ * pca9468 / sec-direct-charger drivers ported from the Galaxy A22 family.
+ * The 4.19 common battery code renamed these properties.
+ */
+#define POWER_SUPPLY_EXT_PROP_DIRECT_VOLTAGE_MAX \
+	POWER_SUPPLY_EXT_PROP_DIRECT_CONSTANT_CHARGE_VOLTAGE_MAX
+#define POWER_SUPPLY_EXT_PROP_DIRECT_FLOAT_MAX \
+	POWER_SUPPLY_EXT_PROP_DIRECT_CONSTANT_CHARGE_VOLTAGE
+#define POWER_SUPPLY_EXT_PROP_DIRECT_HV_PDO \
+	POWER_SUPPLY_EXT_PROP_HV_PDO
+
 enum {
 	POWER_SUPPLY_DC_REVERSE_STOP,	/* stop reverse mode */
 	POWER_SUPPLY_DC_REVERSE_BYP,	/* 1:1 reverse bypass mode */

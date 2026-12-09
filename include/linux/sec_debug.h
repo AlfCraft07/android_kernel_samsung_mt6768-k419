@@ -202,6 +202,17 @@ struct last_reboot_reason {
 	unsigned long last_sync_func;
 	uint32_t gz_irq;
 
+#if !defined(CONFIG_DEVICE_A13VE)
+	/*
+	 * The A32/A22/F22/M22/M32 bootloaders were built against the 4.14
+	 * layout of this structure and read power_reset_reason at the 4.14
+	 * offset.  The 4.19 debug fields above are 32 bytes shorter than
+	 * 4.14's layout, so pad here to keep the bootloader-visible fields
+	 * at the same offsets.  a13ve uses the native 4.19 layout.
+	 */
+	uint32_t bootloader_reserved[8];
+#endif
+
 	/* + SEC Feature + */
 	uint32_t is_upload;
 	uint32_t upload_reason;
